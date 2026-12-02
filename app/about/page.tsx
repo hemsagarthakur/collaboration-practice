@@ -1,0 +1,23 @@
+import Image from "next/image";
+import { PageHero } from "@/components/sections/page-hero";
+import { PeopleGrid } from "@/components/sections/people-grid";
+import { approach, values } from "@/content/site";
+import { board, advisors, team } from "@/content/people";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata("About", "Meet Peace Initiative Bhutan and explore its mission, values, approach, and leadership.", "/about");
+
+export default function AboutPage() {
+  return <main id="main-content">
+    <PageHero eyebrow="About Peace Initiative Bhutan" title={<>A peaceful space for <em className="font-normal text-primary">truth, trust, and repair.</em></>} description="PIB brings Bhutanese people and friends of Bhutan together around a non-adversarial vision of reconciliation rooted in dignity." />
+    <section className="content-section"><div className="site-shell grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+      <div><p className="eyebrow text-primary">Our story</p><h2 className="mt-5 font-heading text-5xl font-semibold leading-none sm:text-6xl">Holding history and hope in the same conversation.</h2><div className="mt-7 space-y-5 text-base leading-8 text-muted-foreground"><p>Peace Initiative Bhutan emerged from a belief that reconciliation can honor lived experience while opening a future shaped by compassion, justice, and non-violence.</p><p>Its work is grounded in the experiences of Bhutanese communities—including people affected by displacement and resettlement—and in the possibility of dialogue across generations and borders.</p></div></div>
+      <figure className="overflow-hidden rounded-[2rem]"><div className="relative aspect-[4/3]"><Image src="/images/landscape/paro-village.webp" alt="A rural village in a Bhutanese mountain valley" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /></div><figcaption className="bg-card p-4 text-xs text-muted-foreground">Paro, Bhutan. Photograph: Chencho Nedup / Unsplash.</figcaption></figure>
+    </div></section>
+    <section className="bg-[#193f58] py-20 text-white sm:py-28"><div className="site-shell grid gap-px overflow-hidden rounded-[2rem] bg-white/15 md:grid-cols-2"><article className="bg-[#193f58] p-8 sm:p-12"><p className="eyebrow text-accent">Mission</p><h2 className="mt-5 font-heading text-4xl sm:text-5xl">Build bridges through dialogue.</h2><p className="mt-6 leading-8 text-white/72">To foster reconciliation, dignity, and sustainable peace between Bhutanese communities through compassion, dialogue, and non-violence.</p></article><article className="bg-[#193f58] p-8 sm:p-12"><p className="eyebrow text-accent">Vision</p><h2 className="mt-5 font-heading text-4xl sm:text-5xl">A future where every story can belong.</h2><p className="mt-6 leading-8 text-white/72">A connected and inclusive Bhutanese community able to face its past honestly and shape a peaceful future together.</p></article></div></section>
+    <section className="content-section"><div className="site-shell"><p className="eyebrow text-primary">Guiding values</p><h2 className="mt-5 font-heading text-5xl font-semibold">How PIB chooses to work.</h2><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{values.map(v=><article className="rounded-[1.5rem] border bg-card p-7" key={v.title}><span className="font-heading text-accent">{v.number}</span><h3 className="mt-8 font-heading text-3xl">{v.title}</h3><p className="mt-4 text-sm leading-7 text-muted-foreground">{v.description}</p></article>)}</div><div className="mt-20 grid gap-5 lg:grid-cols-3">{approach.map(a=><article key={a.title} className="border-t-2 border-primary pt-6"><h3 className="font-heading text-3xl">{a.title}</h3><p className="mt-4 leading-7 text-muted-foreground">{a.description}</p></article>)}</div></div></section>
+    <Leadership title="Board of Directors" text="Governance and strategic stewardship." people={board}/><Leadership title="Advisors" text="Specialist perspectives supporting the initiative." people={advisors}/><Leadership title="Operational Team" text="Day-to-day coordination and organizational support." people={team}/>
+  </main>;
+}
+
+function Leadership({title,text,people}:{title:string;text:string;people: Parameters<typeof PeopleGrid>[0]["people"]}) { return <section className="pb-24 sm:pb-32"><div className="site-shell"><div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><div><p className="eyebrow text-primary">Leadership</p><h2 className="mt-3 font-heading text-5xl font-semibold">{title}</h2></div><p className="text-sm text-muted-foreground">{text}</p></div><PeopleGrid people={people}/></div></section>; }
